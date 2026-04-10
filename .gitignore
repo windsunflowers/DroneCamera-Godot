@@ -1,0 +1,57 @@
+# ==========================================
+# Godot 4.x 标准忽略文件
+# ==========================================
+
+# Godot 缓存和导入文件
+.godot/
+.import/
+*.import
+*.uid
+*.remap
+*.translation
+
+# 导出的游戏文件
+export_presets.cfg
+*.exe
+*.apk
+*.aab
+*.ipa
+*.pck
+*.zip
+*.x86_64
+*.arm64
+*.wasm
+*.js
+*.html
+docs/
+
+# 导出模板（巨大，绝对不要传）
+Godot_v*_export_templates.tpz
+
+# 系统文件
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# IDE 配置
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# 临时文件
+*.tmp
+*.log
+*.bak
+
+# Godot 4+ specific ignores
+.godot/
+bin/
+build/
+export/
+*.translation
+
+# OS generated files
+.DS_Store
+Thumbs.db

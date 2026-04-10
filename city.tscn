@@ -1,0 +1,69 @@
+[gd_scene load_steps=12 format=3 uid="uid://bjrpeeb1xq7rv"]
+
+[ext_resource type="Script" uid="uid://chcy0m44j1oog" path="res://GameManager.gd" id="1_4as0u"]
+[ext_resource type="PackedScene" uid="uid://dcecob281pe11" path="res://city/scene.gltf" id="1_hpa3k"]
+[ext_resource type="Script" uid="uid://6p0tbjpdoja4" path="res://drone_patrol.gd" id="2_o3tkm"]
+[ext_resource type="PackedScene" uid="uid://bbgful3kftw14" path="res://drone.tscn" id="3_o3tkm"]
+[ext_resource type="Script" uid="uid://gb5au3oejkgl" path="res://ManualControl.gd" id="5_ciawh"]
+[ext_resource type="PackedScene" uid="uid://cjmky5ki5ygto" path="res://city/drone/scene.gltf" id="5_ky23g"]
+
+[sub_resource type="Curve3D" id="Curve3D_o3tkm"]
+_data = {
+"points": PackedVector3Array(0, 0, 0, 0, 0, 0, 556.978, -2.8407803, -278.28912, 14.696779, -3.306925, -3.906372, -14.696779, 3.306925, 3.906372, -24.116428, 1.3503141, -269.0805, 20.436802, -9.667482, -6.1625824, -20.436802, 9.667482, 6.1625824, -44.07531, 9.343594, -239.94467, 0, 0, 0, 0, 0, 0, -216.5805, 15.870291, -235.7163, 8.811035, 11.98653, 13.965622, -8.811035, -11.98653, -13.965622, -264.93753, 10.201706, -230.86833, 10.498871, 14.433151, 25.95285, -10.498871, -14.433151, -25.95285, -244.62564, 4.6681867, -425.50284, 48.486237, -8.654495, -37.61682, -48.486237, 8.654495, 37.61682, -442.98904, 1.3781714, -388.63873, 0, 0, 0, 0, 0, 0, -437.6216, 17.49311, -175.09447),
+"tilts": PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0)
+}
+point_count = 8
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_4as0u"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_ky23g"]
+
+[sub_resource type="Sky" id="Sky_ciawh"]
+sky_material = SubResource("ProceduralSkyMaterial_ky23g")
+
+[sub_resource type="Environment" id="Environment_2ygpt"]
+background_mode = 2
+sky = SubResource("Sky_ciawh")
+tonemap_mode = 2
+sdfgi_enabled = true
+
+[node name="MainScene" type="Node3D"]
+transform = Transform3D(1, 0, 0, 0, 0.9998412, 0.01781887, 0, -0.01781887, 0.9998412, 0, 0, 0)
+script = ExtResource("1_4as0u")
+
+[node name="city" parent="." instance=ExtResource("1_hpa3k")]
+
+[node name="Path3D" type="Path3D" parent="."]
+curve = SubResource("Curve3D_o3tkm")
+
+[node name="PathFollow3D" type="PathFollow3D" parent="Path3D"]
+transform = Transform3D(-0.0093605565, 0.0015608262, 0.9999104, 0, 0.9999507, -0.0015609, -0.99991566, -1.46114335e-05, -0.009360507, 556.978, -2.8407803, -278.28912)
+script = ExtResource("2_o3tkm")
+
+[node name="drone" parent="Path3D/PathFollow3D" instance=ExtResource("3_o3tkm")]
+
+[node name="Camera3D" type="Camera3D" parent="Path3D/PathFollow3D/drone"]
+transform = Transform3D(1.000028, -8.1490725e-10, 5.9604645e-08, 1.1641532e-09, 1.0000273, -1.3969839e-09, -5.9604645e-08, 2.3283064e-10, 1.000029, 0.5662097, 64.689926, -0.053949058)
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.97633004, 0.21625201, 0.0038539786, -0.21625204, 0.9763376, -0.00042170472, -0.0038539786, -0.00042170845, 0.99999267, -279.97678, 352.65088, -198.78378)
+light_color = Color(0.99999696, 0.8905149, 0.605357, 1)
+light_energy = 10.891
+light_indirect_energy = 2.06
+light_volumetric_fog_energy = 0.0
+light_angular_distance = 0.98
+light_specular = 0.175
+
+[node name="ManualDrone" type="CharacterBody3D" parent="."]
+script = ExtResource("5_ciawh")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="ManualDrone"]
+shape = SubResource("SphereShape3D_4as0u")
+
+[node name="drone2" parent="ManualDrone" instance=ExtResource("5_ky23g")]
+
+[node name="Camera3D" type="Camera3D" parent="ManualDrone"]
+transform = Transform3D(1, 0, 0, 0, 1.0000001, 0, 0, 0, 1.0000001, 0, 66.56663, 1.1863306)
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_2ygpt")

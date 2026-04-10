@@ -1,0 +1,7 @@
+[gd_scene load_steps=2 format=3 uid="uid://bbgful3kftw14"]
+
+[ext_resource type="PackedScene" uid="uid://cjmky5ki5ygto" path="res://city/drone/scene.gltf" id="1_uvgqj"]
+
+[node name="Node3D" type="Node3D"]
+
+[node name="drone" parent="." instance=ExtResource("1_uvgqj")]
